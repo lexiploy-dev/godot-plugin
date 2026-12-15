@@ -1,0 +1,6 @@
+; Test project for the addon. Not part of the Asset Library download (.gitattributes export-ignore).
+config_version=5
+
+[application]
+
+config/name="Lexiploy addon tests"
