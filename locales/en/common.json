@@ -1,1 +1,1 @@
-{"menu": {"play": "Play"}, "hi": "Hi {{name}}", "hearts_one": "{{count}} heart", "hearts_other": "{{count}} hearts", "only.en": "English only"}
+{"menu": {"play": "Play"}, "hi": "Hi {{name}}", "pair": "{{a}} and {{b}}", "hearts_one": "{{count}} heart", "hearts_other": "{{count}} hearts", "only.en": "English only"}

@@ -21,6 +21,9 @@ func _initialize() -> void:
 	lx.set_locale("en")
 	check("nested key", lx.t("menu.play"), "Play")
 	check("vars", lx.t("hi", {"name": "Ann"}), "Hi Ann")
+	# A value is inserted as text: "{{b}}" inside a (player-supplied) value must not pull in b.
+	check("values are not interpolated again", lx.t("pair", {"a": "{{b}}", "b": "secret"}), "{{b}} and secret")
+	check("unknown variables stay as they are", lx.t("pair", {"a": "x"}), "x and {{b}}")
 	check("plural en", lx.tn("hearts", 2), "2 hearts")
 	lx.set_locale("uk")
 	check("locale", lx.t("menu.play"), "Грати")
