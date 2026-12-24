@@ -47,9 +47,31 @@ func set_locale(code: String) -> void:
 
 func t(key: String, vars := {}) -> String:
 	var value: String = _lookup(key)
+	if vars.is_empty() or value.find("{{") == -1:
+		return value
+	var named := {}
 	for name in vars:
-		value = value.replace("{{%s}}" % name, str(vars[name]))
-	return value
+		named[str(name)] = str(vars[name])
+	# One pass over the string: inserted values are not scanned again, so a value that holds
+	# "{{other}}" (a player name, for example) cannot pull in another variable.
+	var out := ""
+	var i := 0
+	while true:
+		var start := value.find("{{", i)
+		if start == -1:
+			break
+		var end := value.find("}}", start + 2)
+		if end == -1:
+			break
+		var name := value.substr(start + 2, end - start - 2)
+		out += value.substr(i, start - i)
+		if named.has(name):
+			out += named[name]
+			i = end + 2
+		else:
+			out += "{{"
+			i = start + 2
+	return out + value.substr(i)
 
 ## Plural form by CLDR rules; {{count}} is filled in.
 func tn(key: String, count: int, vars := {}) -> String:
